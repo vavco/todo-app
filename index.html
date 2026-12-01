@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אפליקציית משימות</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>אפליקציית משימות</h1>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="מה צריך לעשות?"
+        maxlength="200"
+        aria-label="תיאור המשימה"
+      />
+      <button type="submit">הוסף</button>
+    </form>
+    <p id="form-error" class="error" role="alert" hidden>יש להזין תיאור למשימה</p>
+
+    <nav class="filters" aria-label="סינון משימות">
+      <button type="button" class="filter active" data-filter="all">הכול</button>
+      <button type="button" class="filter" data-filter="active">פעילות</button>
+      <button type="button" class="filter" data-filter="done">שבוצעו</button>
+    </nav>
+
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-message" class="empty" hidden>אין משימות להצגה</p>
+
+    <footer class="footer">
+      <span id="counter"></span>
+      <button type="button" id="clear-done">מחק שבוצעו</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
