@@ -25,37 +25,8 @@ function saveTasks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
-function addTask(text) {
-  tasks.push({ id: crypto.randomUUID(), text, done: false });
-  saveTasks();
-}
-
-function toggleTask(id) {
-  const task = tasks.find((t) => t.id === id);
-  if (task) {
-    task.done = !task.done;
-    saveTasks();
-  }
-}
-
-function deleteTask(id) {
-  tasks = tasks.filter((t) => t.id !== id);
-  saveTasks();
-}
-
-function clearDone() {
-  tasks = tasks.filter((t) => !t.done);
-  saveTasks();
-}
-
-function visibleTasks() {
-  if (currentFilter === "active") return tasks.filter((t) => !t.done);
-  if (currentFilter === "done") return tasks.filter((t) => t.done);
-  return tasks;
-}
-
 function render() {
-  const shown = visibleTasks();
+  const shown = filterTasks(tasks, currentFilter);
 
   list.innerHTML = "";
   for (const task of shown) {
@@ -93,6 +64,12 @@ function render() {
   });
 }
 
+function update(nextTasks) {
+  tasks = nextTasks;
+  saveTasks();
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = input.value.trim();
@@ -102,9 +79,8 @@ form.addEventListener("submit", (event) => {
     return;
   }
   formError.hidden = true;
-  addTask(text);
+  update(addTask(tasks, text, crypto.randomUUID()));
   input.value = "";
-  render();
   input.focus();
 });
 
@@ -114,15 +90,13 @@ input.addEventListener("input", () => {
 
 list.addEventListener("change", (event) => {
   if (event.target.matches('input[type="checkbox"]')) {
-    toggleTask(event.target.closest("li").dataset.id);
-    render();
+    update(toggleTask(tasks, event.target.closest("li").dataset.id));
   }
 });
 
 list.addEventListener("click", (event) => {
   if (event.target.matches(".delete-btn")) {
-    deleteTask(event.target.closest("li").dataset.id);
-    render();
+    update(deleteTask(tasks, event.target.closest("li").dataset.id));
   }
 });
 
@@ -134,8 +108,7 @@ filterButtons.forEach((btn) => {
 });
 
 clearDoneBtn.addEventListener("click", () => {
-  clearDone();
-  render();
+  update(clearDone(tasks));
 });
 
 render();

@@ -1,0 +1,9 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hebrew RTL to-do app (course exercise 12)",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
